@@ -1,0 +1,15 @@
+venv/
+.venv/
+env/
+
+**/__pycache__/
+*.pyc
+
+.env
+Credentials/
+*.json
+
+# Dados e Logs
+Data/
+*.csv
+*.log

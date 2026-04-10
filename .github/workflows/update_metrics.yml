@@ -1,0 +1,32 @@
+name: GitHub Analytics ETL
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' 
+  workflow_dispatch:     
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Execute ETL Script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_SECRET }}
+          GOOGLE_APPLICATION_CREDENTIALS: google_key.json
+          GOOGLE_KEY_CONTENT: ${{ secrets.GOOGLE_KEY_JSON }}
+        run: |
+          # Criando o arquivo de credenciais de forma segura
+          echo "$GOOGLE_KEY_CONTENT" > google_key.json
+          python main.py

@@ -6,10 +6,9 @@ env/
 *.pyc
 
 .env
-Credentials/
-*.json
 
-# Dados e Logs
+Credentials/
 Data/
 *.csv
 *.log
+google_key.json
